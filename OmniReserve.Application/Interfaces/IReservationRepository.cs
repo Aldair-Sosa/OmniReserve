@@ -7,4 +7,5 @@ public interface IReservationRepository
     public Task <Reservation?>GetReservationWithDetailsAsync (Guid id); 
 
     public Task<bool> IsRoomAvailableAsync (Guid roomId, DateTime start, DateTime end);
+    public Task<List<Reservation>> GetAllAsync(CancellationToken cancellationToken = default);
 }

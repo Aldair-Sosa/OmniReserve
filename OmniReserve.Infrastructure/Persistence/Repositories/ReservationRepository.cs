@@ -37,4 +37,10 @@ public class ReservationRepository : IReservationRepository
         .AnyAsync(r => r.Id ==  roomId && r.CheckInDate < end && r.CheckOutDate > start);
     }
 
+    public async Task<List<Reservation>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Reservations
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+    }
 }

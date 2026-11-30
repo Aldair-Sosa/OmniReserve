@@ -4,6 +4,8 @@ using MediatR;
 using System.Security.Claims;
 using System.ComponentModel.DataAnnotations;
 using OmniReserve.Application.Reservations.Commands.CreateReservation;
+using OmniReserve.Application.Reservations.Queries.GetAllReservations;
+using OmniReserve.Domain.Constants;
 
 namespace OmniReserve.API.Controllers;
 
@@ -52,4 +54,16 @@ public sealed record CreateReservationRequest(
 
         return Ok(reservationId);
     }
+
+    // Endpoint para obtener todas las reservas, accesible solo para administradores
+    [HttpGet("all")]
+    [Authorize(Roles = Roles.Admin)]
+       public async Task<IActionResult> GetAllReservations()
+    {
+        var query = new GetAllReservationsQuery();
+        var reservations = await _mediator.Send(query);
+        
+        return Ok(reservations);
+    }
+
 }
