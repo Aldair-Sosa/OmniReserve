@@ -1,12 +1,18 @@
 using OmniReserve.Application;
 using OmniReserve.Infrastructure;
-using OmniReserve.Application.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using System.Text;
+using Microsoft.IdentityModel.Tokens;
+using OmniReserve.Infrastructure.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString =
-    builder.Configuration.GetConnectionString("OmniReserveDb");
+var connectionString = builder.Configuration.GetConnectionString("OmniReserveDb");
 
+var jwtSettingsSection = builder.Configuration.GetSection(JwtSettings.SectionName);
+var secret = jwtSettingsSection["Secret"];
+var issuer = jwtSettingsSection["Issuer"];
+var audience = jwtSettingsSection["Audience"];
 
 // Add services to the container.
 builder.Services.AddControllers();
@@ -16,8 +22,29 @@ builder.Services.AddSwaggerGen();
 //Registro de servicio de generacion Swagger
 builder.Services.AddSwaggerGen();
 
+//Midllware de autenticacion JWT
+
+//EL programa funciona correctamente, se puede generar el token y validar el token en los endpoints de la API
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = issuer,
+            
+            ValidateAudience = true,
+            ValidAudience = audience,
+            
+            ValidateLifetime = true,
+            
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret!))
+        };
+    });
 
 
+builder.Services.AddAuthorization();
 //Llamada a los metodos de extwension para inyectar las dependencias de otras capas
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -37,7 +64,8 @@ if (app.Environment.IsDevelopment())
     }
 
 
-
+app.UseAuthentication();
+app.UseAuthorization(); 
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
