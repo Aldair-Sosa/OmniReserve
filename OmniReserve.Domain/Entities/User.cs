@@ -1,5 +1,6 @@
-using OmniReserve.Domain.Enums;
+
 using OmniReserve.Domain.ValueObjects;
+using OmniReserve.Domain.Constants;
 
 namespace OmniReserve.Domain.Entities;
 
@@ -10,10 +11,10 @@ public class User
     public string LastName {get; set;}
     public EmailAddress Email {get;  set;}
     public string PasswordHash {get;  private set;}
-    public Role Role {get; set;}
+    public string Role {get; private set;}
     public ICollection<Reservation> Reservations {get; private set;} = new List<Reservation>();
 
-    public User(string firstName, string lastName, EmailAddress email, string passwordHash, Role role)
+    public User(string firstName, string lastName, EmailAddress email, string passwordHash)
     {
         if (string.IsNullOrWhiteSpace(firstName)) throw new ArgumentNullException(nameof(firstName));
         if (string.IsNullOrWhiteSpace(lastName)) throw new ArgumentNullException(nameof(lastName));
@@ -24,7 +25,12 @@ public class User
         LastName = lastName;
         Email = email;
         PasswordHash = passwordHash;
-        Role = role;
+        Role = Roles.Client; // Asigna el rol por defecto
+    }
+
+    public void prometeToAdmin()
+    {
+        Role = Roles.Admin;
     }
 }
 

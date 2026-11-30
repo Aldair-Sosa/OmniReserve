@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using OmniReserve.Application.Interfaces;
 using OmniReserve.Domain.Entities;
 using OmniReserve.Infrastructure.Security;
+using OmniReserve.Domain.Constants;
 
 
 namespace OmniReserve.Application.Ifrastructures.Security;
@@ -26,7 +27,8 @@ public class JwtProvider : IJwProvider
         {
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new(JwtRegisteredClaimNames.Email, user.Email.Value),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new Claim(ClaimTypes.Role, user.Role)
         };
 
         var signingCredentials = new SigningCredentials(
@@ -40,6 +42,9 @@ public class JwtProvider : IJwProvider
             expires: DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes),
             signingCredentials: signingCredentials);
 
+                
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
+
+  
 }
