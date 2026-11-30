@@ -55,6 +55,7 @@ public sealed record CreateReservationRequest(
         return Ok(reservationId);
     }
 
+    // Endpoint para obtener todas las reservas, accesible solo para administradores
     [HttpGet("all")]
     [Authorize(Roles = Roles.Admin)]
        public async Task<IActionResult> GetAllReservations()
