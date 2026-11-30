@@ -26,8 +26,7 @@ public class CreateUserCommandHanldler : IRequestHandler<CreateUserCommand, Guid
           request.FirstName,
                 request.LastName,
                 new EmailAddress(request.Email),
-                secureHash,
-                request.Role
+                secureHash
         );    
 
         await _userRepository.AddAsync(user);   
