@@ -11,8 +11,6 @@ public class CreateReservationCommandHandler
     private readonly IRoomRepository _roomRepository; 
 
 
-    public record CreateReservationCommand(Guid RoomId, Guid UserId, DateTime StartDate, DateTime EndDate, decimal TotalPrice) : IRequest<Guid>;
-
     public CreateReservationCommandHandler (IReservationRepository reservationRepository, IRoomRepository roomRepository)
     {
         _reservationRepository = reservationRepository;
