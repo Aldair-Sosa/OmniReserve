@@ -26,7 +26,7 @@ public sealed record CreateReservationRequest(
     [Required] decimal TotalPrice   
 );
 
-
+//La API ya resive el token y puede extraer el UserId del token, por lo que no es necesario que el cliente envíe el UserId en la solicitud.
     [HttpPost]
     public async Task<IActionResult> CreateReservation([FromBody] CreateReservationRequest request)
     {
