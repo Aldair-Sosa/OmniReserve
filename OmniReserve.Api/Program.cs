@@ -43,6 +43,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+// Servicio para redis
+    builder.Services.AddStackExchangeRedisCache(options =>
+    {
+    options.Configuration = builder.Configuration.GetConnectionString("RedisConnection");
+    });
+
 
 builder.Services.AddAuthorization();
 //Llamada a los metodos de extwension para inyectar las dependencias de otras capas
