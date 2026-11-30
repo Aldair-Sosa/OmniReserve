@@ -24,6 +24,7 @@ builder.Services.AddSwaggerGen();
 
 //Midllware de autenticacion JWT
 
+//EL programa funciona correctamente, se puede generar el token y validar el token en los endpoints de la API
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
