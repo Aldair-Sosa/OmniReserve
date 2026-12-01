@@ -20,19 +20,16 @@ public class GetAllRoomsQueryHandler : IRequestHandler<GetAllRoomsQuery, List<Ro
 
     public async Task<List<Room>> Handle(GetAllRoomsQuery request, CancellationToken cancellationToken)
     {
-        // 1. CHEQUEAR LA CACHÉ
+      
         var cachedData = await _cache.GetStringAsync(CACHE_KEY, cancellationToken);
 
         if (!string.IsNullOrEmpty(cachedData))
         {
-            // CACHE HIT: Retornar los datos deserializados
             return JsonSerializer.Deserialize<List<Room>>(cachedData)!;
         }
 
-        // 2. CACHE MISS: Ir a la fuente de la verdad (DB)
         var rooms = await _roomRepository.GetAllAsync(cancellationToken);
 
-        // 3. ACTUALIZAR CACHÉ (Evitar datos obsoletos con un TTL)
         var cacheOptions = new DistributedCacheEntryOptions
         {
             AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5) // TTL de 5 min
@@ -41,7 +38,6 @@ public class GetAllRoomsQueryHandler : IRequestHandler<GetAllRoomsQuery, List<Ro
         var serializedRooms = JsonSerializer.Serialize(rooms);
         await _cache.SetStringAsync(CACHE_KEY, serializedRooms, cacheOptions, cancellationToken);
 
-        // 4. Retornar los datos recién extraídos
         return rooms;
     }
 }

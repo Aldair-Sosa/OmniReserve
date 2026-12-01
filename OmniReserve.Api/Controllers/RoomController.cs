@@ -2,11 +2,13 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OmniReserve.Application.Rooms.Queries.GetRoomById;
 using OmniReserve.Application.Rooms.Commands.CreateRoom;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace OmniReserve.Api.Controllers;
 
 [ApiController]
 [Route("api/[Controller]")]
+[EnableRateLimiting("GlobalLimit")] 
 public class RoomController : ControllerBase
 {
     private readonly ISender _sender; 
