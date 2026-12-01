@@ -40,4 +40,12 @@ public class RoomRepository : IRoomRepository
             .FromSql($"SELECT * FROM \"Rooms\" WHERE \"Type\" = {roomType}")
             .ToListAsync();
     }
+
+    public async Task<List<Room>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Rooms 
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+    }
+
 }

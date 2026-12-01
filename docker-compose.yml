@@ -4,7 +4,7 @@ services:
     container_name: omnireserve-postgres
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1611
+      POSTGRES_PASSWORD: *****
       POSTGRES_DB: OmniReserveDb
     ports:
       - "5432:5432"
