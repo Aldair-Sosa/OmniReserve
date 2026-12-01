@@ -8,6 +8,7 @@ namespace OmniReserve.Api.Controllers;
 
 [ApiController]
 [Route("api/[Controller]")]
+//Se agrego de forma global el limitador de peticiones, para que todos los endpoints de la API tengan un limite de 100 peticiones por minuto
 [EnableRateLimiting("GlobalLimit")] 
 public class RoomController : ControllerBase
 {
