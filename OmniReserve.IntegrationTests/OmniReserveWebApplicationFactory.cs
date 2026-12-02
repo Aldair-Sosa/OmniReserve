@@ -9,6 +9,7 @@ namespace OmniReserve.IntegrationTests;
 
 public class OmniReserveWebApplicationFactory : WebApplicationFactory<Program>
 {
+    //Se agrego la clase OmniReserveWebApplicationFactory para configurar un entorno de prueba con una base de datos en memoria, lo que permite realizar pruebas de integración sin afectar la base de datos real.
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.ConfigureServices(services =>
