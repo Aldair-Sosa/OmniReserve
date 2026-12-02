@@ -1,12 +1,13 @@
 using Microsoft.AspNetCore.Mvc.Testing;
 using System.Net;
 using Xunit;
+using System.Text;
+using System.Text.Json;
 
 namespace OmniReserve.IntegrationTests;
 
 public class RoomsControllerTests
 {
-    //El test de integración para el endpoint GetRooms se ha agregado para verificar que la API responde correctamente con un estado HTTP 200 OK.
     [Fact]
     public async Task GetRooms_ReturnsOk()
     {
@@ -19,5 +20,38 @@ public class RoomsControllerTests
 
         
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetRoomById_WhenRoomDoesNotExist_ReturnsNotFound()
+    {
+        
+        var factory = new WebApplicationFactory<Program>();
+        var client = factory.CreateClient();
+        var fakeId = Guid.NewGuid(); // Un ID que es imposible que exista
+
+      
+        var response = await client.GetAsync($"/api/rooms/{fakeId}");
+
+        
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task CreateRoom_WithInvalidJson_ReturnsBadRequest()
+    {
+        var factory = new WebApplicationFactory<Program>();
+        var client = factory.CreateClient();
+        
+        var badRequestPayload = new { RoomNumber = "", Type = 0, PricePerNight = -10 }; 
+        var content = new StringContent(
+            JsonSerializer.Serialize(badRequestPayload), 
+            Encoding.UTF8, 
+            "application/json");
+
+        
+        var response = await client.PostAsync("/api/rooms", content); 
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 }
