@@ -6,6 +6,7 @@ namespace OmniReserve.IntegrationTests;
 
 public class RoomsControllerTests
 {
+    //El test de integración para el endpoint GetRooms se ha agregado para verificar que la API responde correctamente con un estado HTTP 200 OK.
     [Fact]
     public async Task GetRooms_ReturnsOk()
     {
