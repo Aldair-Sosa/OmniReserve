@@ -56,18 +56,19 @@ public class RoomsControllerTests
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    //La prueba de integración para el endpoint de creación de habitaciones se ha agregado para verificar que la API maneje correctamente las solicitudes válidas, devolviendo un estado HTTP 201 Created y proporcionando la ubicación del recurso recién creado.
+
     [Fact]
     public async Task CreateRoom_ReturnsCreatedResponse()
     {
-        // 1. Arrange
+        
         var factory = new OmniReserveWebApplicationFactory();
         var client = factory.CreateClient();
 
-        // Construir el Request DTO coincidiendo con CreateRoomCommand (Día 04/05)
         var newRoom = new 
         { 
             RoomNumber = "999", 
-            Type = 2, // RoomType.Suite
+            Type = 2, 
             PricePerNight = 500m 
         };
 
