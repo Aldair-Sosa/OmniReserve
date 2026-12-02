@@ -8,13 +8,11 @@ public class CreateReservationCommandHandler
 {
     private readonly IReservationRepository _reservationRepository;
 
-    private readonly IRoomRepository _roomRepository; 
 
-
-    public CreateReservationCommandHandler (IReservationRepository reservationRepository, IRoomRepository roomRepository)
+    public CreateReservationCommandHandler (IReservationRepository reservationRepository)
     {
         _reservationRepository = reservationRepository;
-        _roomRepository = roomRepository;
+        
     }
     
     // La implementación del método Handle es correcta y no presenta errores de compilación.
