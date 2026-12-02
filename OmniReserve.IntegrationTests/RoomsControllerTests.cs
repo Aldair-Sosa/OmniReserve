@@ -37,6 +37,7 @@ public class RoomsControllerTests
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+ //Las pruebas de integración para el endpoint de creación de habitaciones se han agregado para verificar que la API maneje correctamente las solicitudes con datos inválidos, devolviendo un estado HTTP 400 Bad Request cuando sea necesario.
     [Fact]
     public async Task CreateRoom_WithInvalidJson_ReturnsBadRequest()
     {
