@@ -17,6 +17,7 @@ public class UsersController : ControllerBase
         _sender = sender;
     }
 
+    //Se agrego un limitador de peticiones especifico para el endpoint de login, para evitar ataques de fuerza bruta
     [HttpPost("login")]
     [EnableRateLimiting("AuthLimit")] 
     public async Task<IActionResult> Login([FromBody] LoginUserCommand command)
