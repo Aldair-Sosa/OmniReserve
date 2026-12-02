@@ -12,14 +12,14 @@ public class RoomsControllerTests
     public async Task GetRooms_ReturnsOk()
     {
         
-        var factory = new WebApplicationFactory<Program>();
-        var client = factory.CreateClient();
+    var factory = new OmniReserveWebApplicationFactory(); 
 
-        
-        var response = await client.GetAsync("/api/rooms");
+    var client = factory.CreateClient();
 
-        
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    var response = await client.GetAsync("/api/rooms");
+
+    Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
     }
 
     [Fact]
