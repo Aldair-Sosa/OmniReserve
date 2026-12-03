@@ -38,6 +38,7 @@ public class CreateReservationCommandHandlerTests
         await reservationRepoMock.Received(1).AddAsync(Arg.Any<Reservation>());
     }
 
+// Se agrego un test unitario para verificar que el manejador de comandos de creación de reservas lanza una excepción cuando la habitación no está disponible, asegurando que no se guarda ninguna reserva en el repositorio.
     [Fact]
 public async Task Handle_WhenRoomIsNotAvailable_ThrowsException()
 {
