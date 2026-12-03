@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using OmniReserve.Infrastructure.Security;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,9 +21,19 @@ var audience = jwtSettingsSection["Audience"];
 builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo 
+    { 
+        Title = "OmniReserve API", 
+        Version = "v1",
+        Description = "API del Hotel OmniReserve para la gestión de habitaciones y reservas."
+    });
+
+    var xmlFilename = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFilename));    
+    });
 //Registro de servicio de generacion Swagger
-builder.Services.AddSwaggerGen();
 
 //Midllware de autenticacion JWT
 
@@ -67,6 +78,7 @@ builder.Services.AddRateLimiter(options =>
     });
     
 });
+//
 
 // Servicio para redis
     builder.Services.AddStackExchangeRedisCache(options =>
