@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
 using Microsoft.OpenApi;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("OmniReserveDb");
@@ -28,6 +29,21 @@ builder.Services.AddSwaggerGen(options =>
         Title = "OmniReserve API", 
         Version = "v1",
         Description = "API del Hotel OmniReserve para la gestión de habitaciones y reservas."
+    });
+
+     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Ingrese 'Bearer' [espacio] y luego su token válido.\r\n\r\nEjemplo: \"Bearer eyJhbGciOiJIUzI1Ni...\""
+    });
+
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
     });
 
     var xmlFilename = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
@@ -80,6 +96,7 @@ builder.Services.AddRateLimiter(options =>
     options.Configuration = builder.Configuration.GetConnectionString("RedisConnection");
     });
 
+    //Serviio para probar Enpoint envino tokens 
 
 builder.Services.AddAuthorization();
 //Llamada a los metodos de extwension para inyectar las dependencias de otras capas
