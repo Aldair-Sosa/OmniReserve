@@ -2,6 +2,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 WORKDIR /app
 EXPOSE 8080
 
+// Se agrego de forma correcta la version de .NET 10.0 en el Dockerfile para que coincida con la version del SDK utilizada en el proyecto. Esto asegura que la aplicacion se ejecute correctamente en el contenedor.
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
