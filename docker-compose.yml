@@ -1,23 +1,39 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: omnireserve-postgres
+  # Servicio de Base de Datos
+  db:
+    image: postgres:15-alpine
+    container_name: omnireserve_postgres
     environment:
-      POSTGRES_USER: ******
-      POSTGRES_PASSWORD: *****
-      POSTGRES_DB: *****
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=*******
+      - POSTGRES_DB=*******
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    restart: unless-stopped
 
   redis:
-    image: redis:alpine
-    container_name: omnireserve-redis
+    image: redis:7-alpine
+    container_name: omnireserve_redis
     ports:
       - "6379:6379"
-    restart: unless-stopped
 
+ 
+  api:
+    image: omnireserve-api:1.0
+ 
+    container_name: omnireserve_api
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8080:8080"
+    environment:
+      
+      - ConnectionStrings__OmniReserveDb=Host=db;Port=;Database=;Username=postgres;Password=;
+      - ConnectionStrings__RedisConnection=redis:6379
+      - ASPNETCORE_ENVIRONMENT=Development
+
+# Persistencia de datos para la DB
 volumes:
-  postgres_data: {}
+  postgres_data:
