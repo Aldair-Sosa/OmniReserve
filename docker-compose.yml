@@ -18,7 +18,7 @@ services:
     ports:
       - "6379:6379"
 
- 
+ # La conexion de hizo con exito 
   api:
     image: omnireserve-api:1.0
  
